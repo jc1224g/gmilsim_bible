@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" role="img" aria-labelledby="t d">
+<title id="t">깨진 나라와 첫 약속: 숨음·탓함·가시덤불·부끄러움, 그리고 그 한가운데 첫 약속</title>
+<desc id="d">가운데가 갈라진 땅 그림. 왼쪽에는 한 사람이 나무 뒤에 숨어 있고(숨음), 오른쪽에는 다른 사람이 등을 돌린 채 손가락으로 저쪽을 가리켜요(탓함). 두 사람은 멀리 떨어져 있어요. 땅 왼쪽 아래에는 가시덤불이 돋았고, 오른쪽 아래에는 엮어 만든 무화과나무 잎이 놓여 있어요(부끄러움). 위에는 금빛 왕관이 그대로 빛나고, 왕관에서 내려온 금빛 줄 끝, 갈라진 틈 바로 위에 별 하나가 빛나요. 그 별이 「첫 약속」이에요.</desc>
+<defs>
+<radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3d1"/><stop offset="1" stop-color="#fff3d1" stop-opacity="0"/></radialGradient>
+<filter id="bl" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<style>
+text{font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Noto Sans CJK KR','Noto Sans KR',sans-serif;font-weight:800;text-anchor:middle;font-size:34px}
+.o{stroke:#16233a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.k{fill:#fbf8f1}
+.n{fill:#16233a}
+.ck{fill:#f4a6a6;opacity:.85}
+</style>
+<rect x="4" y="4" width="712" height="632" rx="36" fill="#fbf8f1" stroke="#f3ecdd" stroke-width="4"/>
+
+<!-- dim sky wash -->
+<ellipse cx="360" cy="330" rx="318" ry="282" fill="#eef0ee" opacity=".7"/>
+
+<!-- ground, split in two by a crack -->
+<path class="o" d="M60 484Q210 426 346 422L334 452 352 480 336 514 350 544 340 604Q96 596 60 484Z" fill="#d3dcbc" stroke-width="3.5"/>
+<path class="o" d="M660 484Q510 426 374 422L362 452 380 480 364 514 378 544 368 604Q624 596 660 484Z" fill="#d3dcbc" stroke-width="3.5"/>
+
+<!-- promise: light from the crown down into the crack -->
+<circle cx="360" cy="372" r="74" fill="url(#gl)"/>
+<path d="M360 176V236M360 290V346" stroke="#f2d79c" stroke-width="18" filter="url(#bl)"/>
+<path d="M360 176V236M360 290V346" stroke="#e8b65a" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+<path class="o" d="M360 344l7 21 21 7-21 7-7 21-7-21-21-7 21-7z" fill="#e8b65a" stroke-width="3"/>
+
+<!-- left: a person hiding behind a tree (숨음) -->
+<g transform="translate(212 414)">
+<path class="o" d="M-20 40Q-22 6 0 2Q22 6 20 40Z" fill="#9cc9e4"/>
+<circle class="o" cx="0" cy="-22" r="22" fill="#9cc9e4"/>
+<circle cx="2" cy="-22" r="2.6" fill="#16233a"/><circle cx="13" cy="-22" r="2.6" fill="#16233a"/>
+<path d="M3-10q5-4 10 0" stroke="#16233a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle class="ck" cx="15" cy="-15" r="3.5"/>
+</g>
+<g transform="translate(168 410)">
+<rect class="o" x="-8" y="0" width="16" height="48" rx="4" fill="#a8754f" stroke-width="3"/>
+<circle class="o" cx="0" cy="-22" r="38" fill="#9db98a" stroke-width="3.5"/>
+</g>
+
+<!-- right: a person turned away, pointing (탓함) -->
+<g transform="translate(508 414)">
+<path class="o" d="M-20 40Q-22 6 0 2Q22 6 20 40Z" fill="#f0b58c"/>
+<path class="o" d="M-16 18L-66 2" fill="none" stroke-width="7" stroke="#16233a"/><path d="M-16 18L-66 2" fill="none" stroke="#f0b58c" stroke-width="3" stroke-linecap="round"/><circle class="o" cx="-68" cy="1" r="5" fill="#f0b58c" stroke-width="3"/>
+<circle class="o" cx="0" cy="-22" r="22" fill="#f0b58c"/>
+<circle cx="2" cy="-22" r="2.6" fill="#16233a"/><circle cx="14" cy="-22" r="2.6" fill="#16233a"/>
+<path d="M-4-29l8 3M20-29l-8 3" stroke="#16233a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M3-10q5-4 10 0" stroke="#16233a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle class="ck" cx="16" cy="-15" r="3.5"/>
+</g>
+
+<!-- thorns (가시덤불) -->
+<g transform="translate(206 516)" stroke="#7a5a3c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-46 22Q-30-34 -6 22M-18 22Q6-44 34 20M4 22Q30-18 52 22"/>
+<path d="M-40 0l-9-7M-30-12l-3-11M-14-2l9-7M-4-10l-10-8M10-22l-2-11M24-8l10-6M30 8l10-3M40 2l4-10"/>
+</g>
+
+<!-- fig leaves sewn together (부끄러움) -->
+<g transform="translate(520 512)">
+<path class="o" d="M-30 6Q-34-22-8-22Q4-4-10 14Q-24 18-30 6Z" fill="#9db98a" stroke-width="3"/>
+<path class="o" d="M-4 8Q-6-22 22-24Q36-6 22 14Q6 20-4 8Z" fill="#b9dfa6" stroke-width="3"/>
+<path d="M-22 4L-10-12M6 6L22-14" stroke="#16233a" stroke-width="2" stroke-linecap="round"/>
+<path d="M-12 14L4 0" stroke="#16233a" stroke-width="2.5" stroke-dasharray="3 5" stroke-linecap="round"/>
+</g>
+
+<!-- crown with light (하나님의 다스림은 그대로) -->
+<g stroke="#e8b65a" stroke-width="6" stroke-linecap="round">
+<path d="M360 66v-16 M308 82l-11-11 M412 82l11-11 M290 124h-16 M430 124h16"/>
+</g>
+<g transform="translate(360 120)">
+<path class="o" d="M-46 20V-18l21 18L0-32 25 0l21-18v38z" fill="#e8b65a"/>
+<rect class="o" x="-48" y="18" width="96" height="17" rx="7" fill="#f2c977"/>
+<circle class="o" cx="-46" cy="-22" r="6.5" fill="#f6c9a8"/><circle class="o" cx="0" cy="-36" r="7.5" fill="#f4a6a6"/><circle class="o" cx="46" cy="-22" r="6.5" fill="#bfe0f2"/>
+<circle cx="0" cy="27" r="4.5" fill="#bfe0f2"/><circle cx="-26" cy="27" r="3.5" fill="#b9dfa6"/><circle cx="26" cy="27" r="3.5" fill="#b9dfa6"/>
+</g>
+
+<!-- labels -->
+<rect x="278" y="236" width="164" height="54" rx="27" fill="#e8b65a" class="o" stroke-width="3"/>
+<text class="n" x="360" y="275">첫 약속</text>
+<rect x="104" y="286" width="112" height="52" rx="26" fill="#16233a"/>
+<text class="k" x="160" y="324">숨음</text>
+<rect x="470" y="298" width="112" height="52" rx="26" fill="#16233a"/>
+<text class="k" x="526" y="336">탓함</text>
+<rect x="116" y="550" width="180" height="52" rx="26" fill="#16233a"/>
+<text class="k" x="206" y="588">가시덤불</text>
+<rect x="430" y="550" width="180" height="52" rx="26" fill="#16233a"/>
+<text class="k" x="520" y="588">부끄러움</text>
+</svg>
