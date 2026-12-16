@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" role="img" aria-labelledby="t d">
+<title id="t">창세기 4장 끝의 두 소리: 라멕의 노래와 여호와의 이름을 부르는 소리, 그리고 이어지는 약속의 줄</title>
+<desc id="d">가운데가 갈라진 땅 그림. 왼쪽에는 성 앞에서 한 사람이 두 주먹을 들고 크게 노래해요. 뾰족뾰족한 소리가 그 사람을 둘러싸고 있어요(라멕의 노래). 오른쪽에는 세 사람이 함께 두 손을 들고 위를 올려다보며 부르고, 둥근 금빛 소리가 위로 올라가요(여호와의 이름). 위에는 금빛 왕관이 그대로 빛나고, 왕관에서 내려온 금빛 줄이 끊어지지 않고 갈라진 틈 위의 별까지 이어져요. 그 줄이 「약속의 줄」이에요.</desc>
+<defs>
+<radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3d1"/><stop offset="1" stop-color="#fff3d1" stop-opacity="0"/></radialGradient>
+<filter id="bl" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<style>
+text{font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Noto Sans CJK KR','Noto Sans KR',sans-serif;font-weight:800;text-anchor:middle;font-size:34px}
+.o{stroke:#16233a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.k{fill:#fbf8f1}
+.n{fill:#16233a}
+.ck{fill:#f4a6a6;opacity:.85}
+</style>
+<rect x="4" y="4" width="712" height="632" rx="36" fill="#fbf8f1" stroke="#f3ecdd" stroke-width="4"/>
+
+<!-- dim sky wash -->
+<ellipse cx="360" cy="330" rx="318" ry="282" fill="#eef0ee" opacity=".7"/>
+
+<!-- ground, still split in two by a crack -->
+<path class="o" d="M60 484Q210 426 346 422L334 452 352 480 336 514 350 544 340 604Q96 596 60 484Z" fill="#d3dcbc" stroke-width="3.5"/>
+<path class="o" d="M660 484Q510 426 374 422L362 452 380 480 364 514 378 544 368 604Q624 596 660 484Z" fill="#d3dcbc" stroke-width="3.5"/>
+
+<!-- the line of promise: from the crown down to the star, unbroken -->
+<circle cx="360" cy="372" r="74" fill="url(#gl)"/>
+<path d="M360 176V236M360 290V346" stroke="#f2d79c" stroke-width="18" filter="url(#bl)"/>
+<path d="M360 176V236M360 290V346" stroke="#e8b65a" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+<path class="o" d="M360 344l7 21 21 7-21 7-7 21-7-21-21-7 21-7z" fill="#e8b65a" stroke-width="3"/>
+
+<!-- left: a walled city (성) -->
+<g transform="translate(128 0)">
+<path class="o" d="M-38 468V404h10v-9h9v9h10v-9h10v9h10v-9h9v9h10v64Z" fill="#e6dcc8" stroke-width="3.5"/>
+<path class="o" d="M-60 468V376h8v-10h9v10h8v-10h9v10h8v92Z" fill="#efe7d6" stroke-width="3.5"/>
+<path class="o" d="M18 468V384h8v-10h9v10h8v-10h9v10h8v84Z" fill="#efe7d6" stroke-width="3.5"/>
+<path class="o" d="M-12 468v-26q0-13 12-13t12 13v26Z" fill="#a8754f" stroke-width="3"/>
+<rect x="-45" y="396" width="8" height="13" rx="4" fill="#16233a"/><rect x="34" y="402" width="8" height="13" rx="4" fill="#16233a"/>
+</g>
+
+<!-- left: a jagged sound around a boasting singer (라멕의 노래) -->
+<path d="M252.0 312.0L262.8 334.3L282.7 319.6L281.8 344.3L306.3 340.5L294.1 362.0L317.5 370.0L296.7 383.4L313.7 401.4L289.0 403.6L295.8 427.4L272.9 417.8L267.8 442.1L252.0 423.0L236.2 442.1L231.1 417.8L208.2 427.4L215.0 403.6L190.3 401.4L207.3 383.4L186.5 370.0L209.9 362.0L197.7 340.5L222.2 344.3L221.3 319.6L241.2 334.3Z" fill="#f8ddd6" stroke="#7a5a3c" stroke-width="3.5" stroke-linejoin="round"/>
+<g transform="translate(304 332) rotate(10)"><ellipse cx="0" cy="0" rx="7.5" ry="5.5" transform="rotate(-20)" fill="#7a5a3c"/><path d="M6.5-2V-30q10 2 12 13" fill="none" stroke="#7a5a3c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(196 306) rotate(-12)"><ellipse cx="0" cy="0" rx="7.5" ry="5.5" transform="rotate(-20)" fill="#7a5a3c"/><path d="M6.5-2V-30q10 2 12 13" fill="none" stroke="#7a5a3c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(252 408)">
+<path d="M-17 14L-40-28M17 14L40-28" fill="none" stroke="#16233a" stroke-width="9" stroke-linecap="round"/><path d="M-17 14L-40-28M17 14L40-28" fill="none" stroke="#f0b58c" stroke-width="4" stroke-linecap="round"/>
+<circle class="o" cx="-41" cy="-31" r="7" fill="#f0b58c" stroke-width="3"/><circle class="o" cx="41" cy="-31" r="7" fill="#f0b58c" stroke-width="3"/>
+<path class="o" d="M-20 40Q-22 6 0 2Q22 6 20 40Z" fill="#f0b58c"/>
+<circle class="o" cx="0" cy="-22" r="22" fill="#f0b58c"/>
+<circle cx="-8" cy="-26" r="2.6" fill="#16233a"/><circle cx="8" cy="-26" r="2.6" fill="#16233a"/>
+<path d="M-14-35l10 5M14-35l-10 5" stroke="#16233a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="0" cy="-11" rx="6.5" ry="7.5" fill="#16233a"/>
+</g>
+
+<!-- right: people calling together, round sound rising (여호와의 이름) -->
+<g fill="none" stroke="#e8b65a" stroke-width="5" stroke-linecap="round">
+<path d="M509.6 335.3A24 24 0 0 1 550.4 335.3"/><path d="M494.4 325.7A42 42 0 0 1 565.6 325.7"/><path d="M479.1 316.2A60 60 0 0 1 580.9 316.2"/>
+</g>
+<g transform="translate(458 404)">
+<path d="M-17 14L-32-50M17 14L32-50" fill="none" stroke="#16233a" stroke-width="9" stroke-linecap="round"/><path d="M-17 14L-32-50M17 14L32-50" fill="none" stroke="#9cc9e4" stroke-width="4" stroke-linecap="round"/>
+<circle class="o" cx="-32" cy="-52" r="5.5" fill="#9cc9e4" stroke-width="3"/><circle class="o" cx="32" cy="-52" r="5.5" fill="#9cc9e4" stroke-width="3"/>
+<path class="o" d="M-20 40Q-22 6 0 2Q22 6 20 40Z" fill="#9cc9e4"/>
+<circle class="o" cx="0" cy="-22" r="22" fill="#9cc9e4"/>
+<circle cx="-7" cy="-28" r="2.6" fill="#16233a"/><circle cx="7" cy="-28" r="2.6" fill="#16233a"/>
+<path d="M-5-14q5 8 10 0z" fill="#16233a" stroke="#16233a" stroke-width="2" stroke-linejoin="round"/>
+<circle class="ck" cx="-13" cy="-17" r="3.5"/><circle class="ck" cx="13" cy="-17" r="3.5"/>
+</g>
+<g transform="translate(602 436)">
+<path d="M-17 14L-32-50M17 14L32-50" fill="none" stroke="#16233a" stroke-width="9" stroke-linecap="round"/><path d="M-17 14L-32-50M17 14L32-50" fill="none" stroke="#b9dfa6" stroke-width="4" stroke-linecap="round"/>
+<circle class="o" cx="-32" cy="-52" r="5.5" fill="#b9dfa6" stroke-width="3"/><circle class="o" cx="32" cy="-52" r="5.5" fill="#b9dfa6" stroke-width="3"/>
+<path class="o" d="M-20 40Q-22 6 0 2Q22 6 20 40Z" fill="#b9dfa6"/>
+<circle class="o" cx="0" cy="-22" r="22" fill="#b9dfa6"/>
+<circle cx="-7" cy="-28" r="2.6" fill="#16233a"/><circle cx="7" cy="-28" r="2.6" fill="#16233a"/>
+<path d="M-5-14q5 8 10 0z" fill="#16233a" stroke="#16233a" stroke-width="2" stroke-linejoin="round"/>
+<circle class="ck" cx="-13" cy="-17" r="3.5"/><circle class="ck" cx="13" cy="-17" r="3.5"/>
+</g>
+<g transform="translate(530 420)">
+<path d="M-17 14L-32-50M17 14L32-50" fill="none" stroke="#16233a" stroke-width="9" stroke-linecap="round"/><path d="M-17 14L-32-50M17 14L32-50" fill="none" stroke="#f6c9a8" stroke-width="4" stroke-linecap="round"/>
+<circle class="o" cx="-32" cy="-52" r="5.5" fill="#f6c9a8" stroke-width="3"/><circle class="o" cx="32" cy="-52" r="5.5" fill="#f6c9a8" stroke-width="3"/>
+<path class="o" d="M-20 40Q-22 6 0 2Q22 6 20 40Z" fill="#f6c9a8"/>
+<circle class="o" cx="0" cy="-22" r="22" fill="#f6c9a8"/>
+<circle cx="-7" cy="-28" r="2.6" fill="#16233a"/><circle cx="7" cy="-28" r="2.6" fill="#16233a"/>
+<path d="M-5-14q5 8 10 0z" fill="#16233a" stroke="#16233a" stroke-width="2" stroke-linejoin="round"/>
+<circle class="ck" cx="-13" cy="-17" r="3.5"/><circle class="ck" cx="13" cy="-17" r="3.5"/>
+</g>
+
+<!-- crown with light (하나님의 다스림은 그대로) -->
+<g stroke="#e8b65a" stroke-width="6" stroke-linecap="round">
+<path d="M360 66v-16 M308 82l-11-11 M412 82l11-11 M290 124h-16 M430 124h16"/>
+</g>
+<g transform="translate(360 120)">
+<path class="o" d="M-46 20V-18l21 18L0-32 25 0l21-18v38z" fill="#e8b65a"/>
+<rect class="o" x="-48" y="18" width="96" height="17" rx="7" fill="#f2c977"/>
+<circle class="o" cx="-46" cy="-22" r="6.5" fill="#f6c9a8"/><circle class="o" cx="0" cy="-36" r="7.5" fill="#f4a6a6"/><circle class="o" cx="46" cy="-22" r="6.5" fill="#bfe0f2"/>
+<circle cx="0" cy="27" r="4.5" fill="#bfe0f2"/><circle cx="-26" cy="27" r="3.5" fill="#b9dfa6"/><circle cx="26" cy="27" r="3.5" fill="#b9dfa6"/>
+</g>
+
+<!-- labels -->
+<rect x="262" y="236" width="196" height="54" rx="27" fill="#e8b65a" class="o" stroke-width="3"/>
+<text class="n" x="360" y="275">약속의 줄</text>
+<rect x="84" y="512" width="222" height="52" rx="26" fill="#16233a"/>
+<text class="k" x="195" y="550">라멕의 노래</text>
+<rect x="398" y="512" width="252" height="52" rx="26" fill="#16233a"/>
+<text class="k" x="524" y="550">여호와의 이름</text>
+</svg>
