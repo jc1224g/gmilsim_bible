@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>광명일심교회</title>
+<!--
+  광명일심교회 홈·주보 화면을 띄우는 껍데기 페이지. (이 사이트 「쉽게 배우는 성경」의 글과는 상관없음)
+
+  까닭: 홈·주보는 Google Apps Script 웹앱이 만든다. 그런데 Google 계정 두 개로 로그인한 브라우저에서
+        웹앱 주소를 열면 「현재 파일을 열 수 없습니다」가 뜬다(2026-12-17 확인).
+  방법: 이 페이지가 로그인 정보 없이(credentials: 'omit') 웹앱에서 화면(HTML)을 받아 그대로 쓴다.
+        내용은 전과 같이 웹앱이 캘린더·Google 문서에서 만든다. 이 페이지에는 내용이 없다.
+
+  주소
+    주보      …/church/
+    홈        …/church/?page=home
+    미리보기  …/church/?date=2026-12-20  (그 날짜 이후 첫 주일)
+-->
+<style>
+  body { margin: 0; background: #faf8f4; color: #6f6a63; font: 16px/1.8 "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; }
+  @media (prefers-color-scheme: dark) { body { background: #1b1a18; color: #a8a197; } }
+  .msg { max-width: 680px; margin: 0 auto; padding: 56px 16px; text-align: center; }
+  .msg button { margin-top: 12px; padding: 7px 18px; border: 1px solid currentColor; border-radius: 999px; background: none; color: inherit; font: inherit; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="msg" id="msg" role="status">불러오는 중입니다…</div>
+<script>
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycbyEawdezDUb1pfpvjZkF-p7tLT8jM4lrJdZFzV_ECmCLgMwb7llTm0CPzOW_AhxJ8sd/exec';
+  var asked = new URLSearchParams(location.search), q = new URLSearchParams();
+  /* 정해 둔 값만 넘긴다 */
+  if (asked.get('page') === 'home') q.set('page', 'home');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(asked.get('date') || '')) q.set('date', asked.get('date'));
+  q.set('format', 'json');
+
+  fetch(EXEC + '?' + q.toString(), { credentials: 'omit', redirect: 'follow' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (d) {
+      if (!d || d.ok !== true || typeof d.html !== 'string') throw new Error('unexpected response');
+      document.open();
+      document.write(d.html);
+      document.close();
+    })
+    .catch(function () {
+      var box = document.getElementById('msg');
+      if (!box) return;
+      box.textContent = '화면을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = '다시 불러오기';
+      b.addEventListener('click', function () { location.reload(); });
+      box.appendChild(document.createElement('br'));
+      box.appendChild(b);
+    });
+})();
+</script>
+</body>
+</html>
