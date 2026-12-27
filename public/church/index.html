@@ -16,6 +16,8 @@
   주소
     주보      …/church/
     홈        …/church/?page=home
+    광고      …/church/?page=notice      교회 일정 …/church/?page=schedule
+    오시는 길 …/church/?page=visit       성경읽기와 QT …/church/?page=qt (&date=YYYY-MM-DD 로 다른 날)
     미리보기  …/church/?date=2026-12-20  (그 날짜 이후 첫 주일)
 -->
 <style>
@@ -32,7 +34,7 @@
   var EXEC = 'https://script.google.com/macros/s/AKfycbyEawdezDUb1pfpvjZkF-p7tLT8jM4lrJdZFzV_ECmCLgMwb7llTm0CPzOW_AhxJ8sd/exec';
   var asked = new URLSearchParams(location.search), q = new URLSearchParams();
   /* 정해 둔 값만 넘긴다 */
-  if (asked.get('page') === 'home') q.set('page', 'home');
+  if (['home', 'notice', 'schedule', 'visit', 'qt'].indexOf(asked.get('page')) >= 0) q.set('page', asked.get('page'));
   if (/^\d{4}-\d{2}-\d{2}$/.test(asked.get('date') || '')) q.set('date', asked.get('date'));
   q.set('format', 'json');
 
