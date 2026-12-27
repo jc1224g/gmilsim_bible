@@ -12,6 +12,8 @@
         웹앱 주소를 열면 「현재 파일을 열 수 없습니다」가 뜬다(2026-12-17 확인).
   방법: 이 페이지가 로그인 정보 없이(credentials: 'omit') 웹앱에서 화면(HTML)을 받아 그대로 쓴다.
         내용은 전과 같이 웹앱이 캘린더·Google 문서에서 만든다. 이 페이지에는 내용이 없다.
+  빨리:  받은 화면을 이 기기(localStorage)에 두었다가 다음에 먼저 보여 주고, 새로 받은 것이 다르면 한 번 다시 연다.
+        주보·교회 일정·성경읽기와 QT는 같은 날(한국 시간)에만 저장본을 쓴다. (2026-12-27)
 
   주소
     주보      …/church/
@@ -34,29 +36,66 @@
   var EXEC = 'https://script.google.com/macros/s/AKfycbyEawdezDUb1pfpvjZkF-p7tLT8jM4lrJdZFzV_ECmCLgMwb7llTm0CPzOW_AhxJ8sd/exec';
   var asked = new URLSearchParams(location.search), q = new URLSearchParams();
   /* 정해 둔 값만 넘긴다 */
-  if (['home', 'notice', 'schedule', 'visit', 'qt'].indexOf(asked.get('page')) >= 0) q.set('page', asked.get('page'));
+  var page = asked.get('page');
+  if (['home', 'notice', 'schedule', 'visit', 'qt'].indexOf(page) >= 0) q.set('page', page); else page = '';
   if (/^\d{4}-\d{2}-\d{2}$/.test(asked.get('date') || '')) q.set('date', asked.get('date'));
   q.set('format', 'json');
 
-  fetch(EXEC + '?' + q.toString(), { credentials: 'omit', redirect: 'follow' })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function (d) {
-      if (!d || d.ok !== true || typeof d.html !== 'string') throw new Error('unexpected response');
-      document.open();
-      document.write(d.html);
-      document.close();
-    })
-    .catch(function () {
-      var box = document.getElementById('msg');
-      if (!box) return;
-      box.textContent = '화면을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.';
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = '다시 불러오기';
-      b.addEventListener('click', function () { location.reload(); });
-      box.appendChild(document.createElement('br'));
-      box.appendChild(b);
-    });
+  /* 빨리 열리게(2026-12-27): 이 기기에서 전에 받은 화면을 먼저 보여 주고, 웹앱에서 새로 받은 화면이 다르면 한 번 다시 연다.
+     날마다 바뀌는 쪽(주보·교회 일정·성경읽기와 QT)은 오늘 날짜(한국 시간)가 같을 때만 저장본을 쓴다 — 날이 바뀌면 전날 화면은 보이지 않는다. */
+  var today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  var daily = !(page === 'home' || page === 'visit');
+  var prefix = 'gmilsim:' + (page || 'bulletin') + ':';
+  var dayPrefix = prefix + (daily ? today : '-') + ':';
+  var key = dayPrefix + (q.get('date') || '');
+  var store = null, cached = null, shown = false;
+  try { store = window.localStorage; cached = store.getItem(key); } catch (e) { store = null; }
+
+  function show(html) { document.open(); document.write(html); document.close(); }
+  function save(html) {
+    if (!store) return;
+    try {
+      for (var i = store.length - 1; i >= 0; i--) {  /* 이 쪽의 다른 날 저장본은 지운다 */
+        var k = store.key(i);
+        if (k && k.indexOf(prefix) === 0 && k.indexOf(dayPrefix) !== 0) store.removeItem(k);
+      }
+      store.setItem(key, html);
+    } catch (e) { /* 저장 못 해도 화면은 그대로 */ }
+  }
+  function flag(set) {
+    try {
+      var f = 'gmilsim-reloaded:' + key;
+      if (set === undefined) return sessionStorage.getItem(f);
+      if (set) sessionStorage.setItem(f, '1'); else sessionStorage.removeItem(f);
+    } catch (e) { return '1'; }
+  }
+
+  function start() {
+    if (cached) { show(cached); shown = true; }
+    fetch(EXEC + '?' + q.toString(), { credentials: 'omit', redirect: 'follow' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) {
+        if (!d || d.ok !== true || typeof d.html !== 'string') throw new Error('unexpected response');
+        if (!shown) { save(d.html); show(d.html); return; }
+        if (d.html === cached) { flag(false); return; }
+        save(d.html);  /* 내용이 바뀌었으면 새 화면으로 한 번만 다시 연다 */
+        if (!flag()) { flag(true); location.reload(); }
+      })
+      .catch(function () {
+        if (shown) return;  /* 저장본을 보여 주고 있으면 그대로 둔다 */
+        var box = document.getElementById('msg');
+        if (!box) return;
+        box.textContent = '화면을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.';
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = '다시 불러오기';
+        b.addEventListener('click', function () { location.reload(); });
+        box.appendChild(document.createElement('br'));
+        box.appendChild(b);
+      });
+  }
+  /* 저장본은 이 페이지를 다 읽은 뒤에 바꿔 쓴다(읽는 중에 document.write 하면 덧붙여지기 때문) */
+  if (cached && document.readyState !== 'complete') window.addEventListener('load', start); else start();
 })();
 </script>
 </body>
