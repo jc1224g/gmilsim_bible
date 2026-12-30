@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" role="img" aria-labelledby="t d">
+<title id="t">창세기 8–9장, 홍수가 끝난 뒤: 산 위에 머문 방주와 노아의 제단, 그리고 구름 속에 둔 무지개</title>
+<desc id="d">위에는 금빛 왕관이 그대로 빛나요. 그 아래로 커다란 무지개가 걸려 있고, 무지개 양쪽 끝은 구름 속에 들어가 있어요. 무지개 아래 가운데에 「언약의 증거」라는 이름표가 있어요(창 9:13). 왼쪽에는 산 위에 방주가 머물러 있어요. 비둘기 한 마리가 감람나무 새 잎사귀를 물고 방주 쪽으로 날아가요. 오른쪽에는 돌로 쌓은 제단 위에서 불이 타고 연기가 위로 올라가요. 제단 양쪽에서 노아의 가족이 두 손을 들고 위를 올려다봐요. 땅에는 새싹이 돋아 있어요.</desc>
+<style>
+text{font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Noto Sans CJK KR','Noto Sans KR',sans-serif;font-weight:800;text-anchor:middle;font-size:34px}
+.o{stroke:#16233a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.k{fill:#fbf8f1}
+.n{fill:#16233a}
+.ck{fill:#f4a6a6;opacity:.85}
+</style>
+<rect x="4" y="4" width="712" height="632" rx="36" fill="#fbf8f1" stroke="#f3ecdd" stroke-width="4"/>
+
+<!-- dim sky wash -->
+<ellipse cx="360" cy="330" rx="318" ry="282" fill="#eef0ee" opacity=".7"/>
+
+<!-- the bow set in the cloud (창 9:13) -->
+<path d="M112.7 303.3A316.0 316.0 0 0 1 607.3 303.3" fill="none" stroke="#f4a6a6" stroke-width="12.6"/>
+<path d="M122.1 310.8A304.0 304.0 0 0 1 597.9 310.8" fill="none" stroke="#f6c9a8" stroke-width="12.6"/>
+<path d="M131.5 318.3A292.0 292.0 0 0 1 588.5 318.3" fill="none" stroke="#f2d79c" stroke-width="12.6"/>
+<path d="M140.9 325.7A280.0 280.0 0 0 1 579.1 325.7" fill="none" stroke="#b9dfa6" stroke-width="12.6"/>
+<path d="M150.3 333.2A268.0 268.0 0 0 1 569.7 333.2" fill="none" stroke="#9cc9e4" stroke-width="12.6"/>
+<path d="M159.7 340.7A256.0 256.0 0 0 1 560.3 340.7" fill="none" stroke="#c9b8e8" stroke-width="12.6"/>
+<path d="M108.0 299.6A322 322 0 0 1 612.0 299.6M164.4 344.4A250 250 0 0 1 555.6 344.4" fill="none" stroke="#16233a" stroke-width="4" stroke-linecap="round"/>
+<!-- smoke from the altar rising into the cloud (창 8:20-21) -->
+<path d="M522 396Q506 380 518 364Q530 348 516 334Q506 322 514 306" fill="none" stroke="#cfd5da" stroke-width="10" stroke-linecap="round"/>
+<path d="M538 402Q528 388 538 374Q548 360 538 344" fill="none" stroke="#dde2e5" stroke-width="7" stroke-linecap="round"/>
+<g transform="translate(136 330)"><path class="o" d="M-84 26A26 26 0 0 1-62-16A36 36 0 0 1-6-40A34 34 0 0 1 52-22A30 30 0 0 1 84 26Z" fill="#ffffff" stroke-width="3.5"/></g>
+<g transform="translate(584 330) scale(-1 1)"><path class="o" d="M-84 26A26 26 0 0 1-62-16A36 36 0 0 1-6-40A34 34 0 0 1 52-22A30 30 0 0 1 84 26Z" fill="#ffffff" stroke-width="3.5"/></g>
+
+<!-- dry ground -->
+<path class="o" d="M48 520Q360 452 672 520Q640 604 360 608Q80 604 48 520Z" fill="#d3dcbc" stroke-width="3.5"/>
+
+<!-- left: a mountain, and the ark resting on it -->
+<path class="o" d="M60 596Q118 528 164 482Q200 452 236 482Q300 536 352 596Q206 612 60 596Z" fill="#cfc4ac" stroke-width="3.5"/>
+<path d="M176 486Q200 468 224 486" fill="none" stroke="#e6dcc8" stroke-width="6" stroke-linecap="round"/>
+<g>
+<path class="o" d="M112 434H288Q284 462 262 474H138Q116 462 112 434Z" fill="#a8754f"/>
+<path d="M120 450H280M130 463H270" stroke="#8a5d3c" stroke-width="3" stroke-linecap="round"/>
+<rect class="o" x="148" y="406" width="104" height="28" rx="3" fill="#c99a6e" stroke-width="3.5"/>
+<rect x="186" y="413" width="28" height="15" rx="3" fill="#16233a"/>
+<path class="o" d="M136 408L200 382L264 408Z" fill="#8a5d3c" stroke-width="3.5"/>
+</g>
+
+<!-- a dove with a fresh olive leaf (창 8:11) -->
+<g transform="translate(348 402) scale(1.25)">
+<path class="o" d="M-6 0Q4-14 22-8L34-14 30 2Q20 14 2 12Q-10 10-6 0Z" fill="#ffffff" stroke-width="3"/>
+<path class="o" d="M4-4Q12-30 28-34Q24-12 14-2Z" fill="#ffffff" stroke-width="3"/>
+<circle class="o" cx="-12" cy="-2" r="9" fill="#ffffff" stroke-width="3"/>
+<circle cx="-14" cy="-4" r="1.8" fill="#16233a"/>
+<path d="M-21-1L-29 2-21 4Z" fill="#e8b65a" stroke="#16233a" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M-27 3Q-34 8-40 8" fill="none" stroke="#6f8f4e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-33 6q-6-8-1-12q5 5 1 12z" fill="#9cc28a" stroke="#4f6b3a" stroke-width="1.5"/>
+<path d="M-38 8q-9 2-11 8q8 1 11-8z" fill="#9cc28a" stroke="#4f6b3a" stroke-width="1.5"/>
+</g>
+
+<!-- right: Noah's altar (창 8:20) -->
+<g>
+<rect class="o" x="468" y="478" width="108" height="24" rx="8" fill="#d9d2c3" stroke-width="3.5"/>
+<rect class="o" x="476" y="456" width="92" height="24" rx="8" fill="#e6dcc8" stroke-width="3.5"/>
+<rect class="o" x="484" y="436" width="76" height="22" rx="8" fill="#d9d2c3" stroke-width="3.5"/>
+<path class="o" d="M522 398Q546 418 538 432Q532 440 522 440Q510 440 506 432Q500 416 522 398Z" fill="#e8b65a" stroke-width="3"/>
+<path d="M522 416Q532 426 528 433Q522 437 516 433Q512 426 522 416Z" fill="#f6c9a8"/>
+</g>
+<g transform="translate(430 460)">
+<path d="M-17 14L-32-50M17 14L32-50" fill="none" stroke="#16233a" stroke-width="9" stroke-linecap="round"/><path d="M-17 14L-32-50M17 14L32-50" fill="none" stroke="#b9dfa6" stroke-width="4" stroke-linecap="round"/>
+<circle class="o" cx="-32" cy="-52" r="5.5" fill="#b9dfa6" stroke-width="3"/><circle class="o" cx="32" cy="-52" r="5.5" fill="#b9dfa6" stroke-width="3"/>
+<path class="o" d="M-20 40Q-22 6 0 2Q22 6 20 40Z" fill="#b9dfa6"/>
+<circle class="o" cx="0" cy="-22" r="22" fill="#b9dfa6"/>
+<circle cx="-7" cy="-28" r="2.6" fill="#16233a"/><circle cx="7" cy="-28" r="2.6" fill="#16233a"/>
+<path d="M-5-14q5 8 10 0z" fill="#16233a" stroke="#16233a" stroke-width="2" stroke-linejoin="round"/>
+<circle class="ck" cx="-13" cy="-17" r="3.5"/><circle class="ck" cx="13" cy="-17" r="3.5"/>
+</g>
+<g transform="translate(624 468)">
+<path d="M-17 14L-32-50M17 14L32-50" fill="none" stroke="#16233a" stroke-width="9" stroke-linecap="round"/><path d="M-17 14L-32-50M17 14L32-50" fill="none" stroke="#f6c9a8" stroke-width="4" stroke-linecap="round"/>
+<circle class="o" cx="-32" cy="-52" r="5.5" fill="#f6c9a8" stroke-width="3"/><circle class="o" cx="32" cy="-52" r="5.5" fill="#f6c9a8" stroke-width="3"/>
+<path class="o" d="M-20 40Q-22 6 0 2Q22 6 20 40Z" fill="#f6c9a8"/>
+<circle class="o" cx="0" cy="-22" r="22" fill="#f6c9a8"/>
+<circle cx="-7" cy="-28" r="2.6" fill="#16233a"/><circle cx="7" cy="-28" r="2.6" fill="#16233a"/>
+<path d="M-5-14q5 8 10 0z" fill="#16233a" stroke="#16233a" stroke-width="2" stroke-linejoin="round"/>
+<circle class="ck" cx="-13" cy="-17" r="3.5"/><circle class="ck" cx="13" cy="-17" r="3.5"/>
+</g>
+
+<!-- new sprouts -->
+<path d="M392 514q-3-10-11-14M392 514q2-12 9-17M392 514v-13" fill="none" stroke="#7fa35e" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M588 528q-3-10-11-14M588 528q2-12 9-17M588 528v-13" fill="none" stroke="#7fa35e" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M470 548q-3-10-11-14M470 548q2-12 9-17M470 548v-13" fill="none" stroke="#7fa35e" stroke-width="3.5" stroke-linecap="round"/>
+
+<!-- crown with light (하나님의 다스림은 그대로) -->
+<g stroke="#e8b65a" stroke-width="6" stroke-linecap="round">
+<path d="M360 58v-16 M308 74l-11-11 M412 74l11-11 M290 116h-16 M430 116h16"/>
+</g>
+<g transform="translate(360 112)">
+<path class="o" d="M-46 20V-18l21 18L0-32 25 0l21-18v38z" fill="#e8b65a"/>
+<rect class="o" x="-48" y="18" width="96" height="17" rx="7" fill="#f2c977"/>
+<circle class="o" cx="-46" cy="-22" r="6.5" fill="#f6c9a8"/><circle class="o" cx="0" cy="-36" r="7.5" fill="#f4a6a6"/><circle class="o" cx="46" cy="-22" r="6.5" fill="#bfe0f2"/>
+<circle cx="0" cy="27" r="4.5" fill="#bfe0f2"/><circle cx="-26" cy="27" r="3.5" fill="#b9dfa6"/><circle cx="26" cy="27" r="3.5" fill="#b9dfa6"/>
+</g>
+
+<!-- labels -->
+<rect x="250" y="276" width="220" height="54" rx="27" fill="#e8b65a" class="o" stroke-width="3"/>
+<text class="n" x="360" y="315">언약의 증거</text>
+<rect x="136" y="540" width="128" height="52" rx="26" fill="#16233a"/>
+<text class="k" x="200" y="578">방주</text>
+<rect x="458" y="540" width="128" height="52" rx="26" fill="#16233a"/>
+<text class="k" x="522" y="578">제단</text>
+</svg>
