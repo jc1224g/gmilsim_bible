@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>광명일심교회</title>
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!--
   광명일심교회 홈·주보 화면을 띄우는 껍데기 페이지. (이 사이트 「쉽게 배우는 성경」의 글과는 상관없음)
 
@@ -14,6 +18,8 @@
         내용은 전과 같이 웹앱이 캘린더·Google 문서에서 만든다. 이 페이지에는 내용이 없다.
   빨리:  받은 화면을 이 기기(localStorage)에 두었다가 다음에 먼저 보여 주고, 새로 받은 것이 다르면 한 번 다시 연다.
         주보·교회 일정·성경읽기와 QT는 같은 날(한국 시간)에만 저장본을 쓴다. (2026-12-27)
+  더 빨리: 이 기기에 저장본이 없으면(처음 온 사람) 이 사이트에 미리 찍어 둔 화면(snap/*.json)을 먼저 보여 준다.
+        웹앱은 캐시가 비면 7-8초가 걸리기 때문이다. 찍는 일은 scripts/church-snapshots.mjs 가 배포 때와 한 시간마다 한다. (2027-01-01)
 
   주소
     주보      …/church/
@@ -48,8 +54,11 @@
   var prefix = 'gmilsim:' + (page || 'bulletin') + ':';
   var dayPrefix = prefix + (daily ? today : '-') + ':';
   var key = dayPrefix + (q.get('date') || '');
-  var store = null, cached = null, shown = false;
+  var store = null, cached = null, shown = false, stored = false;
   try { store = window.localStorage; cached = store.getItem(key); } catch (e) { store = null; }
+  stored = !!cached;
+  /* 미리 찍어 둔 화면(2027-01-01): 날짜를 따로 고른 쪽과 오시는 길·광고에는 없다 */
+  var snapUrl = (q.get('date') || page === 'visit' || page === 'notice') ? '' : 'snap/' + (page || 'bulletin') + '.json';
 
   function show(html) { document.open(); document.write(html); document.close(); }
   function save(html) {
@@ -70,32 +79,63 @@
     } catch (e) { return '1'; }
   }
 
-  function start() {
-    if (cached) { show(cached); shown = true; }
-    fetch(EXEC + '?' + q.toString(), { credentials: 'omit', redirect: 'follow' })
+  function live() {
+    return fetch(EXEC + '?' + q.toString(), { credentials: 'omit', redirect: 'follow' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
         if (!d || d.ok !== true || typeof d.html !== 'string') throw new Error('unexpected response');
-        if (!shown) { save(d.html); show(d.html); return; }
-        if (d.html === cached) { flag(false); return; }
-        save(d.html);  /* 내용이 바뀌었으면 새 화면으로 한 번만 다시 연다 */
-        if (!flag()) { flag(true); location.reload(); }
-      })
-      .catch(function () {
-        if (shown) return;  /* 저장본을 보여 주고 있으면 그대로 둔다 */
-        var box = document.getElementById('msg');
-        if (!box) return;
-        box.textContent = '화면을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.';
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = '다시 불러오기';
-        b.addEventListener('click', function () { location.reload(); });
-        box.appendChild(document.createElement('br'));
-        box.appendChild(b);
+        return d.html;
       });
   }
-  /* 저장본은 이 페이지를 다 읽은 뒤에 바꿔 쓴다(읽는 중에 document.write 하면 덧붙여지기 때문) */
-  if (cached && document.readyState !== 'complete') window.addEventListener('load', start); else start();
+  /* 날마다 바뀌는 쪽은 오늘 찍은 것만, 나머지는 이틀 안에 찍은 것만 쓴다. 못 받으면 없는 것으로 친다. */
+  function snapshot() {
+    if (!snapUrl) return Promise.resolve(null);
+    return fetch(snapUrl, { credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (s) {
+        if (!s || s.ok !== true || typeof s.html !== 'string') return null;
+        if (daily ? s.day !== today : !(Date.now() - s.at < 172800000)) return null;
+        return s.html;
+      })
+      .catch(function () { return null; });
+  }
+  function fail() {
+    var box = document.getElementById('msg');
+    if (!box) return;
+    box.textContent = '화면을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = '다시 불러오기';
+    b.addEventListener('click', function () { location.reload(); });
+    box.appendChild(document.createElement('br'));
+    box.appendChild(b);
+  }
+
+  /* 화면은 이 페이지를 다 읽은 뒤에 바꿔 쓴다(읽는 중에 document.write 하면 덧붙여지기 때문) */
+  var loaded = new Promise(function (done) {
+    if (document.readyState === 'complete') done(); else window.addEventListener('load', function () { done(); });
+  });
+  var first = cached ? Promise.resolve(cached) : snapshot();  /* 먼저 보여 줄 화면: 이 기기의 저장본, 없으면 찍어 둔 화면 */
+  var fresh = live();                                          /* 웹앱에서 새로 받는 화면 — 기다리지 않고 함께 시작한다 */
+
+  first.then(function (html) {
+    return loaded.then(function () {
+      if (!html || shown) return;
+      cached = html; shown = true; show(html);
+    });
+  });
+  fresh.then(function (html) {
+    return loaded.then(function () {
+      if (!shown) { cached = html; shown = true; save(html); show(html); return; }
+      if (html === cached) { flag(false); if (!stored) save(html); return; }
+      save(html);  /* 내용이 바뀌었으면 새 화면으로 한 번만 다시 연다 */
+      if (!flag()) { flag(true); location.reload(); }
+    });
+  }).catch(function () {
+    first.then(function () { return loaded; }).then(function () {
+      if (!shown) fail();  /* 저장본이나 찍어 둔 화면을 보여 주고 있으면 그대로 둔다 */
+    });
+  });
 })();
 </script>
 </body>
