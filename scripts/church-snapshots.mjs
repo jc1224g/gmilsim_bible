@@ -8,6 +8,9 @@
 // 오시는 길(visit)은 찍지 않는다 — 교회 전화·계좌가 적힌 쪽이라 사본을 따로 두지 않는다.
 // 전화·계좌·이메일 모양이 보이는 화면도 찍지 않는다(그 쪽은 전처럼 웹앱에서 바로 받는다).
 //
+// 주보는 토요일 18시(한국 시간)에 다음 주일 것으로 바뀐다. 껍데기는 그 뒤에는 그 전에 찍은 것(at)을 쓰지 않는다.
+// 그래서 .github/workflows/deploy.yml 이 토요일 18시 바로 뒤와 날마다 0시 바로 뒤에 여러 번 더 찍는다. (2027-01-02)
+//
 // GitHub Actions 에서: 정해진 시각 실행(schedule)인데 배포본과 달라진 것이 없으면 deploy=false 를 내보내 배포를 건너뛴다.
 import { mkdir, writeFile, appendFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';

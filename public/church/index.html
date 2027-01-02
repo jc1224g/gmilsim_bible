@@ -20,6 +20,7 @@
         주보·교회 일정·성경읽기와 QT는 같은 날(한국 시간)에만 저장본을 쓴다. (2026-12-27)
   더 빨리: 이 기기에 저장본이 없으면(처음 온 사람) 이 사이트에 미리 찍어 둔 화면(snap/*.json)을 먼저 보여 준다.
         웹앱은 캐시가 비면 7-8초가 걸리기 때문이다. 찍는 일은 scripts/church-snapshots.mjs 가 배포 때와 한 시간마다 한다. (2027-01-01)
+  바뀌는 때: 주보는 토요일 18시(한국 시간)에 다음 주일 것으로 바뀐다. 그 뒤에는 그 전의 저장본과 찍어 둔 화면을 쓰지 않는다. (2027-01-02)
 
   주소
     주보      …/church/
@@ -49,10 +50,16 @@
 
   /* 빨리 열리게(2026-12-27): 이 기기에서 전에 받은 화면을 먼저 보여 주고, 웹앱에서 새로 받은 화면이 다르면 한 번 다시 연다.
      날마다 바뀌는 쪽(주보·교회 일정·성경읽기와 QT)은 오늘 날짜(한국 시간)가 같을 때만 저장본을 쓴다 — 날이 바뀌면 전날 화면은 보이지 않는다. */
-  var today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  var now = new Date(Date.now() + 9 * 3600000);  /* 한국 시각을 UTC 칸에 넣은 것 */
+  var today = now.toISOString().slice(0, 10);
   var daily = !(page === 'home' || page === 'visit');
+  /* 주보는 토요일 18시(한국 시간)에 다음 주일 것으로 바뀐다(웹앱 Code.gs 의 SWITCH_HOUR 와 같은 값).
+     그 시각이 지나면 그 전에 이 기기에 둔 화면과 그 전에 찍어 둔 화면을 쓰지 않는다 — 지난주 주보가 먼저 보이지 않게. (2027-01-02) */
+  var SWITCH_HOUR = 18;
+  var switched = !page && now.getUTCDay() === 6 && now.getUTCHours() >= SWITCH_HOUR;
+  var switchAt = switched ? Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), SWITCH_HOUR) - 9 * 3600000 : 0;
   var prefix = 'gmilsim:' + (page || 'bulletin') + ':';
-  var dayPrefix = prefix + (daily ? today : '-') + ':';
+  var dayPrefix = prefix + (daily ? today + (switched ? '+' + SWITCH_HOUR : '') : '-') + ':';
   var key = dayPrefix + (q.get('date') || '');
   var store = null, cached = null, shown = false, stored = false;
   try { store = window.localStorage; cached = store.getItem(key); } catch (e) { store = null; }
@@ -87,7 +94,8 @@
         return d.html;
       });
   }
-  /* 날마다 바뀌는 쪽은 오늘 찍은 것만, 나머지는 이틀 안에 찍은 것만 쓴다. 못 받으면 없는 것으로 친다. */
+  /* 날마다 바뀌는 쪽은 오늘 찍은 것만, 나머지는 이틀 안에 찍은 것만 쓴다. 못 받으면 없는 것으로 친다.
+     주보는 토요일 18시가 지났으면 그 뒤에 찍은 것만 쓴다. */
   function snapshot() {
     if (!snapUrl) return Promise.resolve(null);
     return fetch(snapUrl, { credentials: 'omit' })
@@ -95,6 +103,7 @@
       .then(function (s) {
         if (!s || s.ok !== true || typeof s.html !== 'string') return null;
         if (daily ? s.day !== today : !(Date.now() - s.at < 172800000)) return null;
+        if (switchAt && !(s.at >= switchAt)) return null;
         return s.html;
       })
       .catch(function () { return null; });
